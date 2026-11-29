@@ -81,10 +81,30 @@ void learn_ability(GameState *gs, int id)
 
 
 static const Enemy enemy_templates[] = {
-    [ENEMY_WOLF]   = { "Wolf",         22, 22,  8, 1,  8 },
-    [ENEMY_TROLL]  = { "Cave Troll",   80, 80, 14, 4, 60 },
-    [ENEMY_LEGION] = { "Legionnaires", 55, 55, 11, 4, 30 }
+    [ENEMY_WOLF]   = { "Wolf",         22, 22,  8, 1,  8, 20 },
+    [ENEMY_TROLL]  = { "Cave Troll",   80, 80, 14, 4, 60, 60 },
+    [ENEMY_LEGION] = { "Legionnaires", 55, 55, 11, 4, 30, 40 }
 };
+
+static int award_experience(GameState *gs, int xp)
+{
+    int levels_gained = 0;
+    gs->hero.xp += xp;
+
+    while (gs->hero.xp >= 100) {
+        gs->hero.xp -= 100;
+        gs->hero.level++;
+        gs->hero.max_hp += 5;
+        gs->hero.hp += 5;
+        gs->hero.atk++;
+        gs->hero.def++;
+        gs->hero.max_mana += 2;
+        gs->hero.mana += 2;
+        levels_gained++;
+    }
+
+    return levels_gained;
+}
 
 
 static void draw_fight(const GameState *gs, const Enemy *e, const char *place, const char *msg)
@@ -226,8 +246,16 @@ int battle(GameState *gs, int enemy_id, const char *place)
         if (e.hp <= 0) {
             e.hp = 0;
             gs->hero.gold += e.gold;
+            int levels_gained = award_experience(gs, e.xp);
             draw_fight(gs, &e, place, "");
             printf("  " C_GREEN "Victory!" C_RESET " You defeated %s and found %d gold.\n", e.name, e.gold);
+            printf("  You gained %d XP. Progress: %d/100 XP.\n", e.xp, gs->hero.xp);
+            if (levels_gained > 0) {
+                printf("  " C_YELLOW "Level up!" C_RESET " You are now level %d. "
+                       "Max HP +%d, Attack +%d, Defense +%d, Max Mana +%d.\n",
+                       gs->hero.level, levels_gained * 5, levels_gained,
+                       levels_gained, levels_gained * 2);
+            }
             ui_pressAnykey();
             return BATTLE_WON;
         }

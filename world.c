@@ -342,8 +342,9 @@ static void draw_world(const GameState *gs, const char *msg)
     }
 
     printf("\033[K\n");
-    printf("  %s   HP %d/%d   Mana %d/%d   Gold %d   (x=%d y=%d)\033[K\n",
-           gs->hero.name, gs->hero.hp, gs->hero.max_hp,
+    printf("  %s   Level %d (%d/100 XP)   HP %d/%d   Mana %d/%d   Gold %d   (x=%d y=%d)\033[K\n",
+           gs->hero.name, gs->hero.level, gs->hero.xp,
+           gs->hero.hp, gs->hero.max_hp,
            gs->hero.mana, gs->hero.max_mana, gs->hero.gold, gs->px, gs->py);
     printf("\033[K\n");
     printf(C_GRAY "  WASD - move   I - inventory   J - quests   P - save   Q - quit" C_RESET "\033[K\n");

@@ -14,7 +14,7 @@ void ui_init(void)
     GetConsoleMode(h, &mode);
     SetConsoleMode(h, mode | 0x0004);
 
-    printf("\033[?25l");
+    printf("\033[?25l");/*безкурсора*/
 }
 
 void ui_shutdown(void)

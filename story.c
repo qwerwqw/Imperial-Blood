@@ -32,7 +32,7 @@ static void draw_battle(const GameState *gs, const Enemy *e, const char *log, co
 
 void story_prologue(GameState *gs)
 {
-    Enemy beast = {"Shadow Beast", 200, 200, 18, 8, 0};
+    Enemy beast = {"Shadow Beast", 200, 200, 18, 8, 0, 0};
     char log[256] = "\n  " C_GRAY "This is a training battle, choose actions using the numbers" C_RESET "\n";
 
     ui_clear();

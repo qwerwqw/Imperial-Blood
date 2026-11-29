@@ -149,8 +149,9 @@ void screen_inventory(GameState *gs)
 
         ui_clear();
         printf("\n  " C_BOLD "INVENTORY" C_RESET "\n\n");
-        printf("  Gold: " C_YELLOW "%d" C_RESET "   HP %d/%d   Mana %d/%d\n",
-               gs->hero.gold, gs->hero.hp, gs->hero.max_hp, gs->hero.mana, gs->hero.max_mana);
+        printf("  Level %d   XP %d/100   Gold: " C_YELLOW "%d" C_RESET "   HP %d/%d   Mana %d/%d\n",
+               gs->hero.level, gs->hero.xp, gs->hero.gold,
+               gs->hero.hp, gs->hero.max_hp, gs->hero.mana, gs->hero.max_mana);
         printf("  Attack %d   Defense %d   Luck %d\n\n",
                hero_atk(gs), hero_def(gs), gs->hero.luck);
         if (n == 0) printf("  Your bag is empty.\n\n");

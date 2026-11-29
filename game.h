@@ -27,7 +27,7 @@ typedef struct {
 typedef struct {
     const char *name;
     int hp, max_hp, atk, def;
-    int gold;
+    int gold, xp;
 } Enemy;
 
 
